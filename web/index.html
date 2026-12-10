@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مداقش | لعبة الورق الخليجية أونلاين</title>
+<meta name="claude:search" content="معاينة أولى للعبة مداقش، لعبة ورق خليجية أونلاين. صفحة رئيسية بهوية خضراء وذهبية مع طاولة لعب تتغير مقاعدها حسب عدد اللاعبين وأوراق مرسومة بالكامل. تشبه ألعاب الورق الجماعية مثل البلوت والداقش.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#11160d;--olive:#2b3519;--felt:#27431f;--gold:#c9a24a;--gold2:#e8cd82;--wood:#5a3a1f;--sand:#eadfc4;--card:#f6efdc;
+--sadu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 2l10 10-10 10L2 12z' fill='none' stroke='%23c9a24a' stroke-width='1.4'/%3E%3Cpath d='M12 8l4 4-4 4-4-4z' fill='%23c9a24a'/%3E%3C/svg%3E");
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#243019 0,var(--ink) 60%);color:var(--sand);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.7;min-height:100vh}
+.band{height:24px;background:var(--sadu) repeat-x;background-size:24px 24px;opacity:.85}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(14px,4vw,48px);flex-wrap:wrap}
+.logo{font-family:"Reem Kufi",serif;font-size:34px;color:var(--gold2);letter-spacing:.5px;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;background:var(--gold);transform:rotate(45deg);border-radius:4px;display:inline-block;box-shadow:inset 0 0 0 5px var(--ink),inset 0 0 0 7px var(--gold)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--sand);text-decoration:none;padding:6px 14px;border-radius:99px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:#ffffff14;outline:2px solid var(--gold);outline-offset:1px}
+nav a.cta{border:1px solid var(--gold);color:var(--gold2)}
+.hero{text-align:center;padding:18px 16px 0}
+h1{font-family:"Reem Kufi",serif;font-size:clamp(44px,9vw,92px);margin:0;color:var(--gold2);line-height:1.1;text-shadow:0 4px 0 #0007}
+.hero p{max-width:34em;margin:8px auto 18px;font-size:clamp(16px,2.2vw,20px);color:#d9ccaa}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+button,.btn{font:inherit;cursor:pointer;border-radius:12px;padding:10px 22px;border:1px solid var(--gold);background:transparent;color:var(--gold2)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.primary{background:linear-gradient(#e0bd66,#b88d34);color:#2a1d07;font-weight:600;border-color:#e8cd82}
+.code{display:flex;border:1px solid var(--gold);border-radius:12px;overflow:hidden}
+.code input{background:#0006;border:0;color:var(--sand);padding:10px 14px;width:9em;font:inherit;text-align:center;letter-spacing:3px}
+.code button{border:0;border-radius:0;border-inline-start:1px solid var(--gold)}
+.ctl{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:26px 0 4px;align-items:center;font-size:14px}
+.ctl button{padding:4px 12px;border-radius:99px}
+.ctl button[aria-pressed=true]{background:var(--gold);color:#2a1d07}
+.stage{position:relative;aspect-ratio:16/10;max-width:1020px;margin:0 auto 8px;width:calc(100% - 16px)}
+.table{position:absolute;inset:7% 5%;border-radius:50%;background:radial-gradient(ellipse at 50% 38%,#34602a 0,var(--felt) 55%,#1a3015 100%);border:clamp(8px,1.6vw,16px) solid var(--wood);box-shadow:0 0 0 2px var(--gold),0 30px 70px #000a,inset 0 0 60px #0008}
+.table::after{content:"";position:absolute;inset:5%;border-radius:50%;border:1px dashed #c9a24a88}
+.center{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);text-align:center;z-index:1}
+.center small{display:block;color:#cdbf98;font-size:clamp(10px,1.5vw,14px)}
+.pot{font-family:"Reem Kufi",serif;font-size:clamp(22px,4.6vw,46px);color:var(--gold2);line-height:1.1}
+.state{display:inline-block;margin-top:4px;padding:1px 12px;border:1px solid var(--gold);border-radius:99px;font-size:clamp(10px,1.5vw,14px);color:var(--gold2)}
+.seat{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:2px;font-size:clamp(10px,1.6vw,14px);z-index:2}
+.av{width:clamp(34px,6vw,56px);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#6b7a3a,#2f3a1c);border:2px solid var(--gold);display:grid;place-items:center;font-family:"Reem Kufi",serif;font-size:clamp(16px,3vw,26px);color:var(--gold2)}
+.turn .av{box-shadow:0 0 0 3px #e8cd8288,0 0 22px #e8cd82aa}
+.tag{background:#000a;padding:0 9px;border-radius:99px;white-space:nowrap}
+.bal{color:var(--gold2)}.bet{color:#fff;background:#8a2d22;padding:0 8px;border-radius:99px}
+.backs{display:flex;margin-bottom:-8px}
+.backs svg{width:clamp(16px,3vw,30px);margin-inline:-4px;animation:deal .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d)}
+.hand{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);display:flex;z-index:3}
+.hand svg{width:clamp(50px,9.5vw,96px);margin-inline:-7px;transform-origin:50% 130%;transform:rotate(var(--r)) translateY(var(--y));filter:drop-shadow(0 6px 8px #0009);transition:transform .2s;animation:deal .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d)}
+.hand svg:hover{transform:rotate(var(--r)) translateY(calc(var(--y) - 14px))}
+@keyframes deal{from{transform:translate(var(--fx,0),var(--fy,-80px)) scale(.45) rotate(200deg);opacity:0}}
+.bar{display:flex;gap:10px;justify-content:center;margin:0 0 6px}
+.bar button{min-width:96px;opacity:.9}
+.bar .danger{border-color:#b3392b;color:#f0a79d}
+.note{text-align:center;font-size:13px;color:#a99c78;margin-bottom:40px}
+section{max-width:1020px;margin:0 auto;padding:36px 18px}
+h2{font-family:"Reem Kufi",serif;font-size:clamp(26px,4vw,38px);color:var(--gold2);margin:0 0 6px}
+.lead{color:#cdbf98;margin:0 0 22px;max-width:40em}
+.rank{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:16px;padding:12px 4px;border-top:1px solid #c9a24a33;flex-wrap:wrap}
+.row b{flex:0 0 9em;font-size:18px}
+.row .mini{display:flex}
+.row svg{width:46px;margin-inline-end:-6px;filter:drop-shadow(0 3px 4px #0008)}
+.pending{display:inline-block;margin-top:18px;padding:6px 14px;border:1px dashed var(--gold);border-radius:10px;font-size:14px;color:#d8c78f}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--gold);color:#2a1d07;padding:8px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
+.toast.on{opacity:1}
+footer{text-align:center;padding:10px 16px 30px;color:#8d8160;font-size:14px}
+dialog{background:#1b2412;color:var(--sand);border:1px solid var(--gold);border-radius:16px;padding:22px;width:min(460px,92vw);font-family:inherit}
+dialog::backdrop{background:#000b}
+dialog h2{font-size:28px}
+dialog label{display:grid;gap:4px;margin:10px 0;font-size:15px}
+dialog input,dialog select{background:#0007;border:1px solid #c9a24a88;color:var(--sand);padding:8px 12px;border-radius:10px;font:inherit}
+.dact{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.dact button[disabled]{opacity:.4;cursor:not-allowed}
+.codebox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.codebox span{font-family:'Reem Kufi',monospace;font-size:32px;letter-spacing:6px;color:var(--gold2);background:#0007;padding:0 16px;border-radius:10px;border:1px dashed var(--gold)}
+.pl{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.pl li{display:flex;align-items:center;gap:10px;background:#ffffff0d;border-radius:10px;padding:6px 10px}
+.pl li.empty{color:#8d8160;border:1px dashed #c9a24a55;background:none;justify-content:center}
+.pl .av{width:34px;font-size:16px}
+.pl em{font-size:12px;color:var(--gold2);font-style:normal;border:1px solid var(--gold);border-radius:99px;padding:0 8px}
+.pl b{margin-inline-start:auto;font-size:13px;font-weight:400}
+.on{color:#8fd16a}.off{color:#c97a6e}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@font-face{font-family:'Thmanyah Serif Display';src:url('fonts/thmanyah-serif-display-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+.logo,.av{font-family:'Thmanyah Serif Display','Reem Kufi',serif;font-weight:700}
+.hand,.face,.mini{direction:ltr}
+.hand{--w:clamp(58px,10vw,100px)}
+.hand svg{width:var(--w);margin-inline:0;margin-inline-end:calc(var(--w)*-.52)}
+.hand svg:last-child{margin-inline-end:0}
+.seat .face svg{width:clamp(30px,4.8vw,48px);margin-inline:0;margin-inline-end:-50%}
+.seat .face svg:last-child{margin-inline-end:0}
+.row svg,.gr svg{margin-inline-end:-14px}.row svg:last-child,.gr svg:last-child{margin-inline-end:0}
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<header>
+  <div class="logo"><i aria-hidden="true"></i>مداقش</div>
+  <nav><a href="#how">كيف تلعب</a><a href="#rank">ترتيب المشاريع</a><a href="#" data-soon>دخول</a><a class="cta" href="#" data-soon>حساب جديد</a></nav>
+</header>
+
+<div class="hero">
+  <h1>مداقش</h1>
+  <p>لعبة الاستراحات الخليجية صارت أونلاين. أنشئ غرفة، أرسل الرابط لربعك، وابدأوا.</p>
+  <div class="actions">
+    <button class="primary" data-soon>العب الآن</button>
+    <button id="mk">أنشئ غرفة</button>
+    <div class="code"><input aria-label="كود الغرفة" placeholder="كود الغرفة" maxlength="6" dir="ltr"><button id="jn">ادخل</button></div>
+  </div>
+</div>
+
+<div class="ctl" role="group" aria-label="عدد اللاعبين"><span>عدد اللاعبين:</span><span id="cnt"></span><button id="redeal">وزّع من جديد</button></div>
+<div class="stage" id="stage"></div>
+<div class="bar"><button data-soon>ساوم</button><button class="danger" data-soon>انسحب</button><button class="primary" data-soon>داقش</button></div>
+<p class="note">معاينة للشكل فقط. القوانين والمزامنة تُبنى في المراحل القادمة.</p>
+
+<section id="how">
+  <h2>كيف تلعب</h2>
+  <p class="lead">يحصل كل لاعب على أربع أوراق، ثم تبدأ المساومة. تُكتب هذه الصفحة بعد اعتماد القوانين من ثريد الشرح الأصلي.</p>
+</section>
+
+<section id="rank">
+  <h2>ترتيب المشاريع</h2>
+  <p class="lead">من الأقوى إلى الأضعف. تدعم اللعبة من 4 إلى 10 لاعبين.</p>
+  <div class="rank" id="rank-list"></div>
+  <span class="pending">ترتيب أولي من وصفك، يُراجَع مع الثريد قبل اعتماده</span>
+</section>
+
+<footer>مداقش — هوية مستقلة بروح الجلسات الشعبية الخليجية</footer>
+<dialog id="dlg"><div id="dlg-body"></div></dialog>
+<div class="toast" id="toast">هذه الميزة تأتي في المرحلة التالية</div>
+
+<script>
+const P={h:'M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z',d:'M12 2l7 10-7 10-7-10z',s:'M12 2C8 8 4 10.5 4 14.2a4 4 0 0 0 7 2.5c-.2 2-1 3.5-2.5 5.3h7c-1.5-1.8-2.3-3.3-2.5-5.3a4 4 0 0 0 7-2.5C20 10.5 16 8 12 2z'};
+function suit(k,x,y,s,col){const sc=s/24,t=`translate(${x-12*sc} ${y-12*sc}) scale(${sc})`;
+ if(k==='c')return `<g transform="${t}" fill="${col}"><circle cx="12" cy="7" r="4.2"/><circle cx="7" cy="14" r="4.2"/><circle cx="17" cy="14" r="4.2"/><path d="M12 12c0 4-1 6-3 9.5h6c-2-3.5-3-5.5-3-9.5z"/></g>`;
+ return `<path transform="${t}" d="${P[k]}" fill="${col}"/>`}
+function face(r,k){const col=(k==='h'||k==='d')?'#a8281b':'#1b1b1b',roy='KQJ'.includes(r);
+ const corner=`<text x="16" y="27" text-anchor="middle" font-size="${r==='10'?19:23}" font-weight="700" fill="${col}" font-family="Georgia,'Times New Roman',serif">${r}</text>${suit(k,16,42,13,col)}`;
+ const mid=roy?`<rect x="25" y="34" width="50" height="72" rx="5" fill="#efe3c0" stroke="#c9a24a" stroke-width="1.5"/><rect x="29" y="38" width="42" height="64" rx="3" fill="none" stroke="${col}" stroke-opacity=".4"/>${suit(k,50,58,22,col)}<text x="50" y="94" text-anchor="middle" font-size="26" font-weight="700" fill="${col}" font-family="Georgia,serif">${r}</text>`:suit(k,50,70,r==='A'?46:34,col);
+ return `<svg viewBox="0 0 100 140"><rect x="1.5" y="1.5" width="97" height="137" rx="10" fill="#f6efdc" stroke="#c9a24a" stroke-width="2"/>${corner}<g transform="rotate(180 50 70)">${corner}</g>${mid}</svg>`}
+function back(){return `<svg viewBox="0 0 100 140"><defs><pattern id="pt" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M8 1l7 7-7 7-7-7z" fill="none" stroke="#c9a24a" stroke-width="1"/><path d="M8 5l3 3-3 3-3-3z" fill="#c9a24a"/></pattern></defs><rect x="1.5" y="1.5" width="97" height="137" rx="10" fill="#26401d" stroke="#c9a24a" stroke-width="2"/><rect x="8" y="8" width="84" height="124" rx="6" fill="url(#pt)" stroke="#c9a24a" stroke-width="1"/><circle cx="50" cy="70" r="20" fill="#1b2d14" stroke="#e8cd82" stroke-width="2"/><text x="50" y="79" text-anchor="middle" font-size="26" fill="#e8cd82" font-family="Reem Kufi,serif">م</text></svg>`}
+
+const names=['أبو فهد','نايف','سلطان','مشعل','بدر','تركي','وليد','ماجد','سعد'];
+const mine=[['A','s'],['A','h'],['K','d'],['10','c']];
+const stage=document.getElementById('stage');
+let n=6;
+function render(){
+ const W=stage.clientWidth,H=stage.clientHeight;let h='';
+ h+=`<div class="table"></div><div class="center"><small>المراهنة</small><div class="pot">25,000</div><span class="state">المساومة</span></div>`;
+ for(let i=0;i<n;i++){
+  const a=Math.PI/2+i*2*Math.PI/n,x=50+41*Math.cos(a),y=50+41*Math.sin(a)*(i===0?1.05:1);
+  const me=i===0,nm=me?'أنت':names[(i-1)%names.length];
+  const fx=((50-x)/100*W)+'px',fy=((38-y)/100*H)+'px';
+  const backs=me?'':`<div class="backs">${[0,1,2,3].map(j=>`<span style="display:contents">${back().replace('<svg','<svg style="--fx:'+fx+';--fy:'+fy+';--d:'+(.15*j+i*.08)+'s"').replace('id="pt"','id="pt'+i+j+'"').replace('url(#pt)','url(#pt'+i+j+')')}</span>`).join('')}</div>`;
+  h+=`<div class="seat${i===2%n?' turn':''}" style="left:${x}%;top:${y}%">${backs}<div class="av">${nm[0]==='أ'&&!me?'ف':nm[0]}</div><div class="tag">${nm}</div><div class="tag bal">10,000</div>${i%3===1?'<div class="bet">5,000</div>':''}</div>`;
+ }
+ h+=`<div class="hand">${mine.map(([r,k],j)=>face(r,k).replace('<svg','<svg style="--r:0deg;--y:0px;--d:'+(j*.12)+'s"')).join('')}</div>`;
+ stage.innerHTML=h;
+}
+const cnt=document.getElementById('cnt');
+for(let k=4;k<=10;k++){const b=document.createElement('button');b.textContent=String(k);b.setAttribute('aria-pressed',k===n);b.onclick=()=>{n=k;[...cnt.children].forEach(c=>c.setAttribute('aria-pressed',c===b));render()};cnt.appendChild(b)}
+document.getElementById('redeal').onclick=render;
+render();addEventListener('resize',()=>{clearTimeout(window._t);window._t=setTimeout(()=>{},100)});
+
+const ranks=[['أربع متشابهة',[['A','s'],['A','h'],['A','d'],['A','c']]],['أربع متسلسلة',[['K','s'],['Q','s'],['J','s'],['10','s']]],['ثلاث متشابهة',[['Q','s'],['Q','h'],['Q','d'],['J','c']]],['زوجان مختلفان',[['K','s'],['K','h'],['J','d'],['J','c']]],['زوج واحد',[['A','s'],['A','h'],['J','d'],['10','c']]],['أكبر ورقة',[['A','s'],['K','h'],['J','d'],['10','c']]]];
+document.getElementById('rank-list').innerHTML=ranks.map(([t,c])=>`<div class="row"><b>${t}</b><div class="mini">${c.map(([r,k])=>face(r,k)).join('')}</div></div>`).join('');
+const toast=document.getElementById('toast');
+document.querySelectorAll('[data-soon]').forEach(e=>e.addEventListener('click',ev=>{ev.preventDefault();toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1600)}));
+const dlg=document.getElementById('dlg'),D=document.getElementById('dlg-body'),CH='ABCDEFGHJKMNPQRSTUVWXYZ23456789',FN=['نايف','سلطان','مشعل','بدر','تركي','وليد','ماجد','سعد','فيصل'];
+let room=null;
+function say(m){toast.textContent=m;toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1800)}
+function copy(t){try{navigator.clipboard.writeText(t).then(()=>say('تم النسخ'),()=>say('تعذّر النسخ، انسخه يدويًا'))}catch(e){say('تعذّر النسخ، انسخه يدويًا')}}
+function openForm(){D.innerHTML=`<h2>إنشاء غرفة</h2><label>اسم الغرفة (اختياري)<input id="f-name" maxlength="24"></label><label>عدد اللاعبين<select id="f-max">${[4,5,6,7,8,9,10].map(k=>`<option ${k===6?'selected':''}>${k}</option>`).join('')}</select></label><label>الرصيد الابتدائي<input id="f-bal" type="number" value="10000" min="1000" step="1000"></label><label>نوع الغرفة<select id="f-vis"><option>خاصة</option><option disabled>عامة (قريبًا)</option></select></label><div class="dact"><button class="primary" id="f-ok">إنشاء</button><button id="f-x">إلغاء</button></div>`;
+ dlg.showModal();
+ document.getElementById('f-x').onclick=()=>dlg.close();
+ document.getElementById('f-ok').onclick=()=>{room={code:Array.from({length:6},()=>CH[Math.floor(Math.random()*CH.length)]).join(''),name:document.getElementById('f-name').value.trim(),max:+document.getElementById('f-max').value,bal:Math.max(1000,+document.getElementById('f-bal').value||10000),owner:true,p:[{n:'أنت',owner:true,on:true}]};lobby()}}
+function joinRoom(code){room={code,name:'',max:6,bal:10000,owner:false,p:[{n:'أبو فهد',owner:true,on:true},{n:'أنت',on:true}]};dlg.open||dlg.showModal();lobby()}
+function lobby(){const link=location.href.split('#')[0]+'#room='+room.code,r=room;
+ D.innerHTML=`<h2>${r.name||'غرفة مداقش'}</h2><div class="codebox"><span dir="ltr">${r.code}</span><button id="l-c">انسخ الكود</button><button id="l-l">انسخ الرابط</button></div><p>المقاعد: ${r.p.length} / ${r.max} — الرصيد الابتدائي: ${r.bal.toLocaleString('en-US')}</p><ul class="pl">${Array.from({length:r.max},(_,i)=>{const p=r.p[i];return p?`<li><span class="av">${p.n[0]}</span>${p.n}${p.owner?'<em>صاحب الغرفة</em>':''}<b class="${p.on?'on':'off'}">${p.on?'متصل':'غير متصل'}</b></li>`:'<li class="empty">مقعد فارغ</li>'}).join('')}</ul><div class="dact">${r.owner?`<button class="primary" id="l-s" ${r.p.length<4?'disabled':''}>ابدأ المباراة</button><button id="l-a" ${r.p.length>=r.max?'disabled':''}>إضافة لاعب تجريبي</button>`:''}<button id="l-q">غادر</button></div>${r.owner&&r.p.length<4?'<p style="font-size:13px;color:#a99c78">تبدأ المباراة عند اكتمال 4 لاعبين على الأقل.</p>':''}`;
+ document.getElementById('l-c').onclick=()=>copy(r.code);document.getElementById('l-l').onclick=()=>copy(link);
+ document.getElementById('l-q').onclick=()=>{room=null;dlg.close()};
+ const a=document.getElementById('l-a');if(a)a.onclick=()=>{r.p.push({n:FN[(r.p.length-1)%FN.length],on:true});lobby()};
+ const s=document.getElementById('l-s');if(s)s.onclick=()=>say('بدء المباراة يأتي مع المحرك والخادم')}
+document.getElementById('mk').onclick=openForm;
+document.getElementById('jn').onclick=()=>{const v=document.querySelector('.code input').value.trim().toUpperCase();if(v.length!==6)return say('الكود يتكون من 6 خانات');joinRoom(v)};
+if(/^#room=([A-Z0-9]{6})$/i.test(location.hash))joinRoom(location.hash.slice(6).toUpperCase());
+</script>
+</body>
+</html>
