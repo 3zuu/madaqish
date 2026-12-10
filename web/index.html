@@ -97,20 +97,22 @@ dialog input,dialog select{background:#0007;border:1px solid #c9a24a88;color:var
 .seat .face svg{width:clamp(30px,4.8vw,48px);margin-inline:0;margin-inline-end:-50%}
 .seat .face svg:last-child{margin-inline-end:0}
 .row svg,.gr svg{margin-inline-end:-14px}.row svg:last-child,.gr svg:last-child{margin-inline-end:0}
+section details{border-top:1px solid #c9a24a33;padding:8px 2px}section summary{cursor:pointer;font-size:18px;color:var(--gold2)}section details p{margin:6px 0 4px}
 </style>
 </head>
 <body>
 <div class="band" aria-hidden="true"></div>
 <header>
   <div class="logo"><i aria-hidden="true"></i>مداقش</div>
-  <nav><a href="#how">كيف تلعب</a><a href="#rank">ترتيب المشاريع</a><a href="#" data-soon>دخول</a><a class="cta" href="#" data-soon>حساب جديد</a></nav>
+  <nav><a href="#how">كيف تلعب</a><a href="#rank">ترتيب المشاريع</a><a href="#faq">أسئلة شائعة</a><a href="online.html#acct">دخول</a><a class="cta" href="online.html#acct">حساب جديد</a></nav>
 </header>
 
 <div class="hero">
   <h1>مداقش</h1>
   <p>لعبة الاستراحات الخليجية صارت أونلاين. أنشئ غرفة، أرسل الرابط لربعك، وابدأوا.</p>
   <div class="actions">
-    <button class="primary" data-soon>العب الآن</button>
+    <a class="btn primary" href="online.html" style="text-decoration:none">العب الآن مع أصدقائك</a>
+    <a class="btn" href="play.html" style="text-decoration:none">العب ضد الكمبيوتر</a>
     <button id="mk">أنشئ غرفة</button>
     <div class="code"><input aria-label="كود الغرفة" placeholder="كود الغرفة" maxlength="6" dir="ltr"><button id="jn">ادخل</button></div>
   </div>
@@ -119,23 +121,31 @@ dialog input,dialog select{background:#0007;border:1px solid #c9a24a88;color:var
 <div class="ctl" role="group" aria-label="عدد اللاعبين"><span>عدد اللاعبين:</span><span id="cnt"></span><button id="redeal">وزّع من جديد</button></div>
 <div class="stage" id="stage"></div>
 <div class="bar"><button data-soon>ساوم</button><button class="danger" data-soon>انسحب</button><button class="primary" data-soon>داقش</button></div>
-<p class="note">معاينة للشكل فقط. القوانين والمزامنة تُبنى في المراحل القادمة.</p>
+<p class="note">معاينة لشكل الطاولة. للعب الفعلي اضغط «العب الآن مع أصدقائك» أو «العب ضد الكمبيوتر».</p>
 
 <section id="how">
   <h2>كيف تلعب</h2>
-  <p class="lead">يحصل كل لاعب على أربع أوراق، ثم تبدأ المساومة. تُكتب هذه الصفحة بعد اعتماد القوانين من ثريد الشرح الأصلي.</p>
+  <p class="lead">يحصل كل لاعب على 4 أوراق. تبدأ المساومة من يمين الموزع: تنسحب أو ترفع المراهنة، وصاحب أعلى مراهنة هو الشيخ. الشيخ يعرض مبلغًا على لاعب مقابل انسحابه (حتى 3 محاولات)، أو يعلن داقش فتُكشف الأوراق ويفوز أقوى مشروع، وكل خاسر يدفع مراهنته للفائز. وداخل اللعبة زر «كيف تلعب؟» بالتفاصيل كاملة.</p>
 </section>
 
 <section id="rank">
   <h2>ترتيب المشاريع</h2>
   <p class="lead">من الأقوى إلى الأضعف. تدعم اللعبة من 4 إلى 10 لاعبين.</p>
   <div class="rank" id="rank-list"></div>
-  <span class="pending">ترتيب أولي من وصفك، يُراجَع مع الثريد قبل اعتماده</span>
+  
 </section>
 
+<section id="faq">
+  <h2>أسئلة شائعة</h2>
+  <details><summary>كم عدد اللاعبين؟</summary><p>من 4 إلى 10 لاعبين. وإن كان أصدقاؤك أقل، يضيف صاحب الغرفة لاعبين آليين ليكتمل العدد.</p></details>
+  <details><summary>هل أحتاج حسابًا؟</summary><p>لا. تدخل كضيف باسم تختاره وتلعب فورًا. وإن أردت حفظ إحصائياتك تحوّل دخولك إلى حساب بالبريد من «حساب جديد».</p></details>
+  <details><summary>كيف أدعو أصدقائي؟</summary><p>أنشئ غرفة وانسخ الكود أو رابط الدعوة، أو اضغط «ادعُ عبر واتساب». يدخل صديقك بالرابط أو بكتابة الكود.</p></details>
+  <details><summary>هل أوراقي سرية؟</summary><p>نعم. الخادم هو الذي يوزع الأوراق ويتحقق من كل حركة ويحسب الأرصدة، ولا تصل إلى متصفحك إلا أوراقك أنت حتى لحظة الكشف.</p></details>
+  <details><summary>ماذا لو انقطع الاتصال أو حدّثت الصفحة؟</summary><p>ارجع لنفس الصفحة وستعود إلى مباراتك بحالتك كما هي. وإن تأخر لاعب عن دوره أكثر من 60 ثانية يُنفَّذ عنه تصرف تلقائي (انسحاب أو رفض أو داقش).</p></details>
+ </section>
 <footer>مداقش — هوية مستقلة بروح الجلسات الشعبية الخليجية</footer>
 <dialog id="dlg"><div id="dlg-body"></div></dialog>
-<div class="toast" id="toast">هذه الميزة تأتي في المرحلة التالية</div>
+<div class="toast" id="toast">هذه معاينة لشكل الطاولة. اضغط «العب الآن» للعب فعليًا</div>
 
 <script>
 const P={h:'M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 11-8 11z',d:'M12 2l7 10-7 10-7-10z',s:'M12 2C8 8 4 10.5 4 14.2a4 4 0 0 0 7 2.5c-.2 2-1 3.5-2.5 5.3h7c-1.5-1.8-2.3-3.3-2.5-5.3a4 4 0 0 0 7-2.5C20 10.5 16 8 12 2z'};
@@ -189,9 +199,9 @@ function lobby(){const link=location.href.split('#')[0]+'#room='+room.code,r=roo
  document.getElementById('l-q').onclick=()=>{room=null;dlg.close()};
  const a=document.getElementById('l-a');if(a)a.onclick=()=>{r.p.push({n:FN[(r.p.length-1)%FN.length],on:true});lobby()};
  const s=document.getElementById('l-s');if(s)s.onclick=()=>say('بدء المباراة يأتي مع المحرك والخادم')}
-document.getElementById('mk').onclick=openForm;
-document.getElementById('jn').onclick=()=>{const v=document.querySelector('.code input').value.trim().toUpperCase();if(v.length!==6)return say('الكود يتكون من 6 خانات');joinRoom(v)};
-if(/^#room=([A-Z0-9]{6})$/i.test(location.hash))joinRoom(location.hash.slice(6).toUpperCase());
+document.getElementById('mk').onclick=()=>{location.href='online.html'};
+document.getElementById('jn').onclick=()=>{const v=document.querySelector('.code input').value.trim().toUpperCase();if(v.length!==6)return say('الكود يتكون من 6 خانات');location.href='online.html#room='+v};
+if(/^#room=([A-Za-z0-9]{6})$/i.test(location.hash))location.replace('online.html'+location.hash);
 </script>
 </body>
 </html>

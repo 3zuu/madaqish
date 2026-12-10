@@ -93,6 +93,7 @@ dialog input,dialog select{background:#0007;border:1px solid #c9a24a88;color:var
 .seat .face svg{width:clamp(30px,4.8vw,48px);margin-inline:0;margin-inline-end:-50%}
 .seat .face svg:last-child{margin-inline-end:0}
 .row svg,.gr svg{margin-inline-end:-14px}.row svg:last-child,.gr svg:last-child{margin-inline-end:0}
+section details{border-top:1px solid #c9a24a33;padding:8px 2px}section summary{cursor:pointer;font-size:18px;color:var(--gold2)}section details p{margin:6px 0 4px}
 
 .top{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;margin:14px 8px 4px;font-size:15px}
 .stage:not(.dealing) .backs svg,.stage:not(.dealing) .hand svg{animation:none}
@@ -240,7 +241,7 @@ function show(id){['scr-home','scr-lobby','scr-game'].forEach(s=>$(s).hidden=s!=
 /* ---------- الدخول ---------- */
 async function boot(){
  for(let k=4;k<=10;k++)$('c-max').add(new Option(k,k));$('c-max').value=6;
- $('nick').value=localStorage.getItem('mq_nick')||'';
+ $('nick').value=localStorage.getItem('mq_nick')||'';if(location.hash==='#acct'){$('acct').open=true;setTimeout(()=>$('acct').scrollIntoView(),100)}
  let {data:{session}}=await sb.auth.getSession();
  if(session){me=session.user.id;setTimeout(loadStats,0)}
  const m=location.hash.match(/room=([A-Za-z0-9]{6})/);if(m)$('j-code').value=m[1].toUpperCase();
